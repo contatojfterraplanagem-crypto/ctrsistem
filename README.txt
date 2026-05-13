@@ -32,5 +32,4 @@ Arquivos principais:
 - backend/server.js
 - backend/.env.example
 
-Senha admin:
-1234
+
