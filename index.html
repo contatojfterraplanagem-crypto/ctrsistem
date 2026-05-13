@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitação CTR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card hero">
+      <div class="logo">CTR</div>
+      <h1>Solicitação de Descarga</h1>
+      <p>Cadastre seu telefone uma vez e depois solicite a abertura da CTR.</p>
+    </section>
+
+    <section class="card" id="cadastroBox">
+      <h2>Cadastro do cliente</h2>
+      <p>Use este cadastro para receber aviso automático quando sua CTR for aberta.</p>
+
+      <form id="cadastroForm">
+        <label>Nome do cliente
+          <input type="text" id="cadNome" placeholder="Ex: Carlos" required>
+        </label>
+
+        <label>Telefone / WhatsApp
+          <input type="tel" id="cadTelefone" placeholder="Ex: 11999999999" required>
+        </label>
+
+        <button type="submit">Cadastrar cliente</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Abrir solicitação</h2>
+      <form id="ctrForm">
+        <label>Cliente cadastrado
+          <select id="clienteSelect" required>
+            <option value="">Selecione seu cadastro</option>
+          </select>
+        </label>
+
+        <label>Placa do caminhão
+          <input type="text" id="placa" placeholder="Ex: ABC-1D23" required>
+        </label>
+
+        <label>Obra
+          <input type="text" id="obra" placeholder="Nome da obra" required>
+        </label>
+
+        <label>Endereço
+          <input type="text" id="endereco" placeholder="Rua, número, bairro" required>
+        </label>
+
+        <label>Material
+          <select id="material" required>
+            <option value="">Selecione o material</option>
+            <option>Terra</option>
+            <option>Entulho</option>
+            <option>Mistura</option>
+            <option>Madeira</option>
+            <option>Gesso</option>
+            <option>Reciclável</option>
+            <option>Outro</option>
+          </select>
+        </label>
+
+        <button type="submit">Enviar Solicitação</button>
+      </form>
+
+      <div id="successBox" class="success hidden">
+        <h2>Solicitação enviada com sucesso ✅</h2>
+        <p>Quando a CTR for aberta, o sistema enviará a mensagem automática para o WhatsApp cadastrado.</p>
+        <button onclick="novaSolicitacao()">Enviar outra solicitação</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

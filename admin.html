@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin CTR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page wide">
+    <section id="loginBox" class="card login">
+      <div class="logo">ADM</div>
+      <h1>Painel CTR</h1>
+      <p>Digite a senha para visualizar as solicitações.</p>
+      <input type="password" id="senha" placeholder="Senha do administrador">
+      <button onclick="entrarAdmin()">Entrar</button>
+      <small>Senha padrão: <strong>1234</strong></small>
+    </section>
+
+    <section id="adminBox" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>Painel de Solicitações</h1>
+          <p>Ao clicar em Aberto + Enviar Bot, o backend envia a mensagem automaticamente.</p>
+        </div>
+        <div class="actions">
+          <button onclick="exportarCSV()">Exportar Excel/CSV</button>
+          <button onclick="mostrarClientes()">Clientes cadastrados</button>
+          <button onclick="limparTudo()" class="secondary">Limpar tudo</button>
+          <button onclick="sairAdmin()" class="secondary">Sair</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Bot automático:</strong> para enviar sozinho, hospede a pasta <code>backend</code> e coloque o link da API em <code>admin.js</code>.
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><span id="totalSolicitacoes">0</span><small>Total de solicitações</small></div>
+        <div class="stat-card orange"><span id="totalPendentes">0</span><small>Pendentes</small></div>
+        <div class="stat-card green"><span id="totalAbertos">0</span><small>Abertos</small></div>
+      </div>
+
+      <div class="filters">
+        <input id="busca" placeholder="Buscar por nome, placa, obra, endereço, telefone ou material..." oninput="renderizar()">
+        <select id="statusFiltro" onchange="renderizar()">
+          <option value="">Todos os status</option>
+          <option>Pendente</option>
+          <option>Aberto</option>
+          <option>Finalizado</option>
+        </select>
+      </div>
+
+      <div id="lista" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
